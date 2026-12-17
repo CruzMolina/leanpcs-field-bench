@@ -1,0 +1,6 @@
+name = "leanpcs-field-bench"
+version = "0.1.0"
+defaultTargets = ["LeanPcsField"]
+
+[[lean_lib]]
+name = "LeanPcsField"
