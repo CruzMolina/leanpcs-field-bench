@@ -1,5 +1,7 @@
 # leanpcs-field-bench
 
+> **Update (Dec 19, 2026):** `MULFIELD` should stay on `GF(2^192)`. After this repo was published against `leanVM#1179`'s `[BCHKS25]` searcher (`72bc6402`), [`f3e694d1`](https://github.com/leanEthereum/leanVM/commit/f3e694d1) ported [DKT26 Thm 4.4](https://eprint.iacr.org/2026/2056) (`0-16` bits per-level fold grinding) and [`f60bae83`](https://github.com/leanEthereum/leanVM/commit/f60bae83) dropped `leanPCS` back to 1 OOD answer (`40 B` `SHAKE256-320` root + `24 B` OOD = `64 B`, exact `2` EVM slots). PCS-layer changes like affine combiners can trim the remaining grinding; see the discussion on [`ethresear.ch/t/26462`](https://ethresear.ch/t/26462).
+
 Formal Lean 4 proofs and Rust benchmarks showing that **`GF(2^192)` hits a provable 160-bit `[BCHKS25]` soundness wall in `leanVM` and `leanPCS` (`leanVM#1179`) for every polynomial size `n >= 20`**, and comparing all four engineering responses before `MULFIELD` (`0x1f`) freezes `GF(2^192)` on Ethereum mainnet.
 
 ![GF(2^192) vs GF(2^256) 160-bit provable soundness wall](assets/leanpcs_field_wall.png)
